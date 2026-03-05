@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroShop - Каталог товаров</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header__inner">
+            <div class="header__logo">ElectroShop</div>
+            
+            <div class="header__search">
+                <input type="text" id="searchInput" placeholder="Искать товары..." class="search-input">
+                <button class="search-btn">Найти</button>
+            </div>
+
+            <div class="header__actions">
+                <button class="action-btn">Войти</button>
+                <button class="action-btn cart-btn">
+                    Корзина <span class="cart-badge">3</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        
+        <div class="breadcrumbs">
+            <a href="#">Главная</a> / <a href="#">Электроника</a> / <span>Смартфоны и гаджеты</span>
+        </div>
+
+        <div class="page-layout">
+            <aside class="sidebar">
+                <h2 class="sidebar__title">Фильтры</h2>
+                
+                <div class="filter-group">
+                    <h3 class="filter-title">Цена, ₸</h3>
+                    <div class="price-inputs">
+                        <input type="number" id="priceMin" placeholder="От 0" class="price-input">
+                        <span>-</span>
+                        <input type="number" id="priceMax" placeholder="До 500000" class="price-input">
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3 class="filter-title">Бренд</h3>
+                    <label class="checkbox-label"><input type="checkbox" class="brand-checkbox" value="alpha" checked> Alpha</label>
+                    <label class="checkbox-label"><input type="checkbox" class="brand-checkbox" value="soundmax" checked> SoundMax</label>
+                    <label class="checkbox-label"><input type="checkbox" class="brand-checkbox" value="fittrack" checked> FitTrack</label>
+                    <label class="checkbox-label"><input type="checkbox" class="brand-checkbox" value="techcorp" checked> TechCorp</label>
+                </div>
+
+                <button id="applyFiltersBtn" class="apply-filters-btn">Применить фильтры</button>
+            </aside>
+
+            <section class="catalog">
+                <div class="catalog__header">
+                    <h1 class="page-title">Смартфоны и гаджеты</h1>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="popular">Сначала популярные</option>
+                        <option value="cheap">Сначала дешевые</option>
+                        <option value="expensive">Сначала дорогие</option>
+                    </select>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    
+                    <article class="product-card" data-price="280000" data-title="смартфон alpha pro 256gb black" data-popularity="3" data-brand="alpha">
+                        <div class="product-card__badge">-20%</div>
+                        <div class="product-card__image-wrapper">
+                            <img src="img/Phone.jpg" alt="Смартфон" class="product-card__image">
+                        </div>
+                        <div class="product-card__body">
+                            <h3 class="product-card__title">Смартфон Alpha Pro 256GB Black</h3>
+                            <div class="product-card__rating">
+                                <div class="rating-stars" aria-label="Рейтинг 4.5 из 5"><div class="rating-stars__filled" style="width: 90%;"></div></div>
+                                <span class="product-card__reviews">24 отзыва</span>
+                            </div>
+                            <div class="product-card__price-block">
+                                <span class="product-card__price-old">350 000 ₸</span>
+                                <span class="product-card__price-new">280 000 ₸</span>
+                            </div>
+                            <button class="product-card__btn">В корзину</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-price="45000" data-title="беспроводные наушники soundmax pro" data-popularity="1" data-brand="soundmax">
+                        <div class="product-card__image-wrapper">
+                            <img src="img/Headphones.jpg" alt="Наушники" class="product-card__image">                        
+                        </div>
+                        <div class="product-card__body">
+                            <h3 class="product-card__title">Беспроводные наушники SoundMax Pro</h3>
+                            <div class="product-card__rating">
+                                <div class="rating-stars" aria-label="Рейтинг 5 из 5"><div class="rating-stars__filled" style="width: 100%;"></div></div>
+                                <span class="product-card__reviews">128 отзывов</span>
+                            </div>
+                           <div class="product-card__price-block">
+                                <span class="product-card__price-regular">45 000 ₸</span>
+                            </div>                            
+                            <button class="product-card__btn">В корзину</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-price="65000" data-title="умные часы fittrack series 5" data-popularity="2" data-brand="fittrack">
+                        <div class="product-card__badge">-10%</div>
+                        <div class="product-card__image-wrapper">
+                            <img src="img/Watch.png" alt="Часы" class="product-card__image">
+                        </div>
+                        <div class="product-card__body">
+                            <h3 class="product-card__title">Умные часы FitTrack Series 5</h3>
+                            <div class="product-card__rating">
+                                <div class="rating-stars" aria-label="Рейтинг 4 из 5"><div class="rating-stars__filled" style="width: 80%;"></div></div>
+                                <span class="product-card__reviews">8 отзывов</span>
+                            </div>
+                            <div class="product-card__price-block">
+                                <span class="product-card__price-old">75 000 ₸</span>
+                                <span class="product-card__price-new">65 000 ₸</span>
+                            </div>
+                            <button class="product-card__btn">В корзину</button>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">Дальше &rarr;</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 ElectroShop. Все права защищены. Лабораторная работа 7.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('productsGrid');
+            const cards = Array.from(grid.querySelectorAll('.product-card'));
+            
+            // Элементы управления
+            const searchInput = document.getElementById('searchInput');
+            const sortSelect = document.getElementById('sortSelect');
+            const priceMinInput = document.getElementById('priceMin');
+            const priceMaxInput = document.getElementById('priceMax');
+            const brandCheckboxes = Array.from(document.querySelectorAll('.brand-checkbox'));
+            const applyFiltersBtn = document.getElementById('applyFiltersBtn');
+
+            function updateCatalog() {
+                // Получаем текущие значения
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                const sortValue = sortSelect.value;
+                
+                // Если поле цены пустое, задаем крайние значения (0 и бесконечность)
+                const minPrice = parseInt(priceMinInput.value) || 0;
+                const maxPrice = parseInt(priceMaxInput.value) || Infinity;
+
+                // Собираем названия брендов, у которых стоят галочки
+                const activeBrands = brandCheckboxes
+                    .filter(checkbox => checkbox.checked)
+                    .map(checkbox => checkbox.value);
+
+                // 1. ФИЛЬТРАЦИЯ (Поиск + Цена + Бренд)
+                let visibleCards = cards.filter(card => {
+                    const title = card.getAttribute('data-title');
+                    const price = parseInt(card.getAttribute('data-price'));
+                    const brand = card.getAttribute('data-brand');
+
+                    // Проверки
+                    const matchSearch = title.includes(searchTerm);
+                    const matchPrice = price >= minPrice && price <= maxPrice;
+                    // Если не выбрано ни одной галочки бренда, показываем всё. Иначе проверяем совпадение.
+                    const matchBrand = activeBrands.length === 0 || activeBrands.includes(brand);
+
+                    // Карточка показывается только если проходит ВСЕ три фильтра
+                    const isMatch = matchSearch && matchPrice && matchBrand;
+                    card.style.display = isMatch ? 'flex' : 'none';
+                    return isMatch;
+                });
+
+                // 2. СОРТИРОВКА
+                visibleCards.sort((a, b) => {
+                    const priceA = parseInt(a.getAttribute('data-price'));
+                    const priceB = parseInt(b.getAttribute('data-price'));
+                    const popA = parseInt(a.getAttribute('data-popularity'));
+                    const popB = parseInt(b.getAttribute('data-popularity'));
+
+                    if (sortValue === 'cheap') {
+                        return priceA - priceB;
+                    } else if (sortValue === 'expensive') {
+                        return priceB - priceA;
+                    } else {
+                        return popB - popA; // По умолчанию популярные
+                    }
+                });
+
+                // 3. ПЕРЕРИСОВКА СЕТКИ
+                visibleCards.forEach(card => grid.appendChild(card));
+            }
+
+            // Навешиваем слушатели событий
+            searchInput.addEventListener('input', updateCatalog); // Поиск срабатывает при вводе
+            sortSelect.addEventListener('change', updateCatalog); // Сортировка при выборе из списка
+            applyFiltersBtn.addEventListener('click', updateCatalog); // Фильтры цены и бренда по кнопке
+        });
+    </script>
+</body>
+</html>
